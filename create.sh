@@ -38,9 +38,12 @@ function create_cli_init () {
   readme-ssi
   github-configure-repo --skip=origin
 
-  VAL="$(ls -d -- .git/refs/heads/ 2>/dev/null || true)"
-  if [ -z "$VAL" ]; then
-    git-ttcommit -20m --allow-empty --message='Init repo.'
+  if [ "$(git rev-parse HEAD 2>/dev/null)" == HEAD ]; then
+    # No commits yet
+    set -- git-ttcommit -20m --allow-empty --message='Init repo.'
+    [ -z "$(git status --porcelain -uno)" ] || return 4$(
+      echo E: "Flinching (due uncommitted changes) from: $*" >&2)
+    "$@"
     git branch init
   fi
 
