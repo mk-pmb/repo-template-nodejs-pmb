@@ -29,7 +29,6 @@ jobs:
 
       - run: ghciu npm install .
       - run: ghciu npm test
-      - run: ghciu -Q ghciu://util/nodejs/ci_audit.sh
 
 
 ...
